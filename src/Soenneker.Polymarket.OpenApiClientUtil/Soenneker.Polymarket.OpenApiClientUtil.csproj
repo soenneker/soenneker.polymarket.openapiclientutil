@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Polymarket.HttpClients" Version="11.0.120" />
-        <PackageReference Include="Soenneker.Polymarket.OpenApiClient" Version="11.0.69" />
+        <PackageReference Include="Soenneker.Polymarket.OpenApiClient" Version="11.0.70" />
     </ItemGroup>
 </Project>
