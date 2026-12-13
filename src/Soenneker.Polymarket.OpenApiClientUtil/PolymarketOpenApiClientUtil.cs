@@ -18,9 +18,10 @@ public sealed class PolymarketOpenApiClientUtil : IPolymarketOpenApiClientUtil
 
     public PolymarketOpenApiClientUtil(IPolymarketOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<PolymarketOpenApiClient>(async token =>
+        _client = new AsyncSingleton<PolymarketOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IPolymarketOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
