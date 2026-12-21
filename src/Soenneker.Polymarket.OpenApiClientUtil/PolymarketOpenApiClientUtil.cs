@@ -14,6 +14,7 @@ namespace Soenneker.Polymarket.OpenApiClientUtil;
 /// <inheritdoc cref="IPolymarketOpenApiClientUtil" />
 public sealed class PolymarketOpenApiClientUtil : IPolymarketOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<PolymarketOpenApiClient> _client;
 
     public PolymarketOpenApiClientUtil(IPolymarketOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class PolymarketOpenApiClientUtil : IPolymarketOpenApiClientUtil
             var clientProvider = (IPolymarketOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
